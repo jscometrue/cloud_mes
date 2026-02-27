@@ -1,0 +1,23 @@
+plant_cd,plant_name_en,site_cd,use_yn
+PLT-1,MDP Plant 1,SITE-1,Y
+PLT-2,MDP Plant 2,SITE-1,Y
+SITE-1,MDP Site 1,,Y
+SITE-2,MDP Site 2,,Y
+PLT-3,Refinery Unit A,SITE-2,Y
+PLT-4,Refinery Unit B,SITE-2,Y
+PLT-5,Tank Farm,SITE-1,Y
+PLT-6,Blending Plant,SITE-1,Y
+PLT-7,Loading Dock,SITE-1,Y
+PLT-8,QC Lab,SITE-1,Y
+PLT-9,Warehouse A,SITE-1,Y
+PLT-10,Warehouse B,SITE-2,Y
+PLT-11,Utility Plant,SITE-1,Y
+PLT-12,Waste Treatment,SITE-1,Y
+PLT-13,Admin Building,SITE-1,Y
+PLT-14,Main Control,SITE-1,Y
+PLT-15,Backup Unit,SITE-2,Y
+PLT-16,Storage Yard,SITE-1,Y
+PLT-17,Packaging Line,SITE-1,Y
+PLT-18,Export Terminal,SITE-1,Y
+PLT-19,R&D Lab,SITE-1,Y
+PLT-20,Maintenance Shop,SITE-1,Y

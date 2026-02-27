@@ -1,0 +1,21 @@
+item_cd,item_name_en,item_type,product_grade,uom,spec,lot_yn,safety_stock,max_stock,expiry_days,lead_time_days,use_yn
+RAW-NAP,Naphtha Feed,RAW,,MT,,Y,100,1000,365,3,Y
+RAW-GO,Gas Oil Feed,RAW,,MT,,Y,80,800,365,2,Y
+RAW-01,Raw Material 01,RAW,,MT,,Y,50,500,180,5,Y
+RAW-02,Raw Material 02,RAW,,MT,,Y,60,600,180,4,Y
+RAW-03,Raw Material 03,RAW,,KG,,Y,200,2000,90,2,Y
+MDP-SFG,Blended MDP Intermediate,SFG,MDP-G1,MT,,Y,50,500,60,1,Y
+SFG-01,Semi-Finished 01,SFG,MDP-G1,MT,,Y,30,300,60,1,Y
+SFG-02,Semi-Finished 02,SFG,MDP-G2,MT,,Y,40,400,60,1,Y
+MDP-G1-FG,MDP Grade1 Finished,FG,MDP-G1,MT,Density 0.82-0.84,Y,200,2000,90,2,Y
+MDP-G2-FG,MDP Grade2 Finished,FG,MDP-G2,MT,Density 0.84-0.86,Y,150,1500,90,2,Y
+MDP-G3-FG,MDP Grade3 Finished,FG,MDP-G3,MT,Density 0.86-0.88,Y,100,1000,90,2,Y
+ADDITIVE,A-100 Additive,RAW,,KG,,Y,500,5000,365,5,Y
+ADD-02,Additive B-200,RAW,,KG,,Y,300,3000,365,4,Y
+FG-01,Finished Product 01,FG,MDP-G1,MT,,Y,80,800,90,2,Y
+FG-02,Finished Product 02,FG,MDP-G2,MT,,Y,70,700,90,2,Y
+FG-03,Finished Product 03,FG,MDP-G3,MT,,Y,60,600,90,2,Y
+FG-04,Finished Product 04,FG,MDP-G1,KL,,Y,50,500,90,2,Y
+FG-05,Finished Product 05,FG,MDP-G2,BBL,,Y,40,400,90,2,Y
+FG-06,Finished Product 06,FG,MDP-G3,MT,,Y,90,900,90,2,Y
+FG-07,Finished Product 07,FG,MDP-G1,MT,,Y,100,1000,90,2,Y

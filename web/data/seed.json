@@ -1,0 +1,272 @@
+{
+  "common_code": [
+    {"code_group":"ITEM_TYPE","code":"RAW","name_en":"Raw Material","name_ko":"원자재","sort_order":10,"use_yn":"Y"},
+    {"code_group":"ITEM_TYPE","code":"SFG","name_en":"Semi-Finished","name_ko":"반제품","sort_order":20,"use_yn":"Y"},
+    {"code_group":"ITEM_TYPE","code":"FG","name_en":"Finished Good","name_ko":"완제품","sort_order":30,"use_yn":"Y"},
+    {"code_group":"UOM","code":"MT","name_en":"Metric Ton","name_ko":"톤","sort_order":10,"use_yn":"Y"},
+    {"code_group":"UOM","code":"KL","name_en":"Kilo Liter","name_ko":"킬로리터","sort_order":20,"use_yn":"Y"},
+    {"code_group":"IO_TYPE","code":"IN","name_en":"Inbound","name_ko":"입고","sort_order":10,"use_yn":"Y"},
+    {"code_group":"IO_TYPE","code":"OUT","name_en":"Outbound","name_ko":"출고","sort_order":20,"use_yn":"Y"},
+    {"code_group":"WH_TYPE","code":"AUTO","name_en":"Automatic","name_ko":"자동창고","sort_order":10,"use_yn":"Y"},
+    {"code_group":"WH_TYPE","code":"MANUAL","name_en":"Manual","name_ko":"수동창고","sort_order":20,"use_yn":"Y"},
+    {"code_group":"WH_PURPOSE","code":"PRODUCTION","name_en":"Production","name_ko":"생산창고","sort_order":10,"use_yn":"Y"},
+    {"code_group":"WH_PURPOSE","code":"LOGISTICS","name_en":"Logistics","name_ko":"물류창고","sort_order":20,"use_yn":"Y"},
+    {"code_group":"INSPECTION_TYPE","code":"INCOMING","name_en":"Incoming Inspection","name_ko":"입고검사","sort_order":10,"use_yn":"Y"},
+    {"code_group":"INSPECTION_TYPE","code":"INPROCESS","name_en":"In-Process Inspection","name_ko":"공정검사","sort_order":20,"use_yn":"Y"},
+    {"code_group":"INSPECTION_TYPE","code":"FINAL","name_en":"Final Inspection","name_ko":"최종검사","sort_order":30,"use_yn":"Y"},
+    {"code_group":"DEFECT_TYPE","code":"Sulfur","name_en":"Sulfur Content","name_ko":"황함량불량","sort_order":10,"use_yn":"Y"},
+    {"code_group":"DEFECT_TYPE","code":"Color","name_en":"Color Off","name_ko":"색도불량","sort_order":20,"use_yn":"Y"},
+    {"code_group":"DEFECT_TYPE","code":"Density","name_en":"Density Out","name_ko":"밀도이탈","sort_order":30,"use_yn":"Y"},
+    {"code_group":"DEFECT_TYPE","code":"Other","name_en":"Other","name_ko":"기타","sort_order":90,"use_yn":"Y"},
+    {"code_group":"DISPOSITION","code":"REWORK","name_en":"Rework","name_ko":"재작업","sort_order":10,"use_yn":"Y"},
+    {"code_group":"DISPOSITION","code":"SCRAP","name_en":"Scrap","name_ko":"폐기","sort_order":20,"use_yn":"Y"},
+    {"code_group":"DISPOSITION","code":"USE_AS_IS","name_en":"Use As Is","name_ko":"특채","sort_order":30,"use_yn":"Y"},
+    {"code_group":"CAR_STATUS","code":"OPEN","name_en":"Open","name_ko":"미조치","sort_order":10,"use_yn":"Y"},
+    {"code_group":"CAR_STATUS","code":"PROGRESS","name_en":"In Progress","name_ko":"조치중","sort_order":20,"use_yn":"Y"},
+    {"code_group":"CAR_STATUS","code":"CLOSED","name_en":"Closed","name_ko":"종료","sort_order":30,"use_yn":"Y"},
+    {"code_group":"PASS_YN","code":"Y","name_en":"Pass","name_ko":"합격","sort_order":10,"use_yn":"Y"},
+    {"code_group":"PASS_YN","code":"N","name_en":"Fail","name_ko":"불합격","sort_order":20,"use_yn":"Y"},
+    {"code_group":"EQUIPMENT_TYPE","code":"COLUMN","name_en":"Column","name_ko":"컬럼","sort_order":10,"use_yn":"Y"},
+    {"code_group":"EQUIPMENT_TYPE","code":"PUMP","name_en":"Pump","name_ko":"펌프","sort_order":20,"use_yn":"Y"},
+    {"code_group":"EQUIPMENT_TYPE","code":"REACTOR","name_en":"Reactor","name_ko":"반응기","sort_order":30,"use_yn":"Y"},
+    {"code_group":"EQUIPMENT_TYPE","code":"HEATER","name_en":"Heater","name_ko":"히터","sort_order":40,"use_yn":"Y"},
+    {"code_group":"EQUIPMENT_TYPE","code":"OTHER","name_en":"Other","name_ko":"기타","sort_order":90,"use_yn":"Y"},
+    {"code_group":"EQUIPMENT_STATUS","code":"RUN","name_en":"Running","name_ko":"가동","sort_order":10,"use_yn":"Y"},
+    {"code_group":"EQUIPMENT_STATUS","code":"IDLE","name_en":"Idle","name_ko":"유휴","sort_order":20,"use_yn":"Y"},
+    {"code_group":"EQUIPMENT_STATUS","code":"STOP","name_en":"Stopped","name_ko":"정지","sort_order":30,"use_yn":"Y"},
+    {"code_group":"EQUIPMENT_STATUS","code":"MAINT","name_en":"Under Maintenance","name_ko":"보전중","sort_order":40,"use_yn":"Y"},
+    {"code_group":"MAINTENANCE_TYPE","code":"PREVENTIVE","name_en":"Preventive","name_ko":"예방보전","sort_order":10,"use_yn":"Y"},
+    {"code_group":"MAINTENANCE_TYPE","code":"CORRECTIVE","name_en":"Corrective","name_ko":"수리","sort_order":20,"use_yn":"Y"},
+    {"code_group":"MAINTENANCE_TYPE","code":"PARTS","name_en":"Parts Replacement","name_ko":"부품교체","sort_order":30,"use_yn":"Y"},
+    {"code_group":"MAINT_RESULT","code":"OK","name_en":"OK","name_ko":"정상","sort_order":10,"use_yn":"Y"},
+    {"code_group":"MAINT_RESULT","code":"NG","name_en":"NG","name_ko":"이상","sort_order":20,"use_yn":"Y"},
+    {"code_group":"MAINT_RESULT","code":"REPLACED","name_en":"Replaced","name_ko":"교체완료","sort_order":30,"use_yn":"Y"},
+    {"code_group":"PO_STATUS","code":"DRAFT","name_en":"Draft","name_ko":"편성","sort_order":10,"use_yn":"Y"},
+    {"code_group":"PO_STATUS","code":"RELEASED","name_en":"Released","name_ko":"확정/지시","sort_order":20,"use_yn":"Y"},
+    {"code_group":"PO_STATUS","code":"COMPLETED","name_en":"Completed","name_ko":"완료","sort_order":30,"use_yn":"Y"},
+    {"code_group":"SHIPMENT_STATUS","code":"DRAFT","name_en":"Draft","name_ko":"초안","sort_order":10,"use_yn":"Y"},
+    {"code_group":"SHIPMENT_STATUS","code":"SHIPPED","name_en":"Shipped","name_ko":"선적완료","sort_order":20,"use_yn":"Y"},
+    {"code_group":"SHIPMENT_STATUS","code":"CLOSED","name_en":"Closed","name_ko":"종료","sort_order":30,"use_yn":"Y"},
+    {"code_group":"DISPATCH_STATUS","code":"PLANNED","name_en":"Planned","name_ko":"계획","sort_order":10,"use_yn":"Y"},
+    {"code_group":"DISPATCH_STATUS","code":"CONFIRMED","name_en":"Confirmed","name_ko":"확정","sort_order":20,"use_yn":"Y"},
+    {"code_group":"DISPATCH_STATUS","code":"DEPARTED","name_en":"Departed","name_ko":"출발","sort_order":30,"use_yn":"Y"},
+    {"code_group":"DISPATCH_STATUS","code":"ARRIVED","name_en":"Arrived","name_ko":"도착","sort_order":40,"use_yn":"Y"},
+    {"code_group":"DISPATCH_STATUS","code":"COMPLETED","name_en":"Completed","name_ko":"완료","sort_order":50,"use_yn":"Y"},
+    {"code_group":"LOT_YN","code":"Y","name_en":"Yes","name_ko":"예","sort_order":10,"use_yn":"Y"},
+    {"code_group":"LOT_YN","code":"N","name_en":"No","name_ko":"아니오","sort_order":20,"use_yn":"Y"},
+    {"code_group":"USE_YN","code":"Y","name_en":"Use","name_ko":"사용","sort_order":10,"use_yn":"Y"},
+    {"code_group":"USE_YN","code":"N","name_en":"Not Use","name_ko":"미사용","sort_order":20,"use_yn":"Y"},
+    {"code_group":"PARTNER_TYPE","code":"SUPPLIER","name_en":"Supplier","name_ko":"공급처","sort_order":10,"use_yn":"Y"},
+    {"code_group":"PARTNER_TYPE","code":"CUSTOMER","name_en":"Customer","name_ko":"고객","sort_order":20,"use_yn":"Y"},
+    {"code_group":"PARTNER_TYPE","code":"CARRIER","name_en":"Carrier","name_ko":"운송사","sort_order":30,"use_yn":"Y"},
+    {"code_group":"COUNTRY_CODE","code":"KR","name_en":"Korea","name_ko":"한국","sort_order":10,"use_yn":"Y"},
+    {"code_group":"COUNTRY_CODE","code":"US","name_en":"United States","name_ko":"미국","sort_order":20,"use_yn":"Y"},
+    {"code_group":"COUNTRY_CODE","code":"CN","name_en":"China","name_ko":"중국","sort_order":30,"use_yn":"Y"},
+    {"code_group":"COUNTRY_CODE","code":"JP","name_en":"Japan","name_ko":"일본","sort_order":40,"use_yn":"Y"},
+    {"code_group":"COUNTRY_CODE","code":"VN","name_en":"Vietnam","name_ko":"베트남","sort_order":50,"use_yn":"Y"},
+    {"code_group":"PRODUCT_GRADE","code":"MDP-G1","name_en":"MDP Grade 1","name_ko":"MDP 1등급","sort_order":10,"use_yn":"Y"},
+    {"code_group":"PRODUCT_GRADE","code":"MDP-G2","name_en":"MDP Grade 2","name_ko":"MDP 2등급","sort_order":20,"use_yn":"Y"},
+    {"code_group":"PRODUCT_GRADE","code":"MDP-G3","name_en":"MDP Grade 3","name_ko":"MDP 3등급","sort_order":30,"use_yn":"Y"},
+    {"code_group":"SO_STATUS","code":"DRAFT","name_en":"Draft","name_ko":"초안","sort_order":10,"use_yn":"Y"},
+    {"code_group":"SO_STATUS","code":"CONFIRMED","name_en":"Confirmed","name_ko":"확정","sort_order":20,"use_yn":"Y"},
+    {"code_group":"SO_STATUS","code":"CLOSED","name_en":"Closed","name_ko":"종료","sort_order":30,"use_yn":"Y"},
+    {"code_group":"ACTIVE_YN","code":"Y","name_en":"Active","name_ko":"활성","sort_order":10,"use_yn":"Y"},
+    {"code_group":"ACTIVE_YN","code":"N","name_en":"Inactive","name_ko":"비활성","sort_order":20,"use_yn":"Y"},
+    {"code_group":"LOCKED_YN","code":"Y","name_en":"Locked","name_ko":"잠금","sort_order":10,"use_yn":"Y"},
+    {"code_group":"LOCKED_YN","code":"N","name_en":"Unlocked","name_ko":"해제","sort_order":20,"use_yn":"Y"},
+    {"code_group":"PROCESS_TYPE","code":"SERIAL","name_en":"Serial","name_ko":"순차","sort_order":10,"use_yn":"Y"},
+    {"code_group":"PROCESS_TYPE","code":"PARALLEL","name_en":"Parallel","name_ko":"병렬","sort_order":20,"use_yn":"Y"},
+    {"code_group":"PUTAWAY_STRATEGY","code":"FIXED","name_en":"Fixed Location","name_ko":"고정적치","sort_order":10,"use_yn":"Y"},
+    {"code_group":"PUTAWAY_STRATEGY","code":"ZONE","name_en":"Zone","name_ko":"지역적치","sort_order":20,"use_yn":"Y"},
+    {"code_group":"PUTAWAY_STRATEGY","code":"RANDOM","name_en":"Random","name_ko":"무작위적치","sort_order":30,"use_yn":"Y"},
+    {"code_group":"PUTAWAY_MATCH","code":"ITEM","name_en":"By Item","name_ko":"품목","sort_order":10,"use_yn":"Y"},
+    {"code_group":"PUTAWAY_MATCH","code":"ITEM_TYPE","name_en":"By Item Type","name_ko":"품목유형","sort_order":20,"use_yn":"Y"},
+    {"code_group":"PUTAWAY_MATCH","code":"ALL","name_en":"All","name_ko":"전체","sort_order":90,"use_yn":"Y"},
+    {"code_group":"PUTAWAY_TARGET","code":"LOCATION","name_en":"Location","name_ko":"로케이션","sort_order":10,"use_yn":"Y"},
+    {"code_group":"PUTAWAY_TARGET","code":"ZONE","name_en":"Zone","name_ko":"구역","sort_order":20,"use_yn":"Y"},
+    {"code_group":"PUTAWAY_TARGET","code":"RANDOM","name_en":"Random","name_ko":"가용공간","sort_order":30,"use_yn":"Y"}
+  ],
+  "putaway_strategy": [
+    {"strategy_cd":"WH-RAW-FIXED","strategy_name":"원자재 고정적치","warehouse_cd":"WH-RAW","strategy_type":"FIXED","sort_order":10,"use_yn":"Y"},
+    {"strategy_cd":"WH-FG-ZONE","strategy_name":"완제품 구역적치","warehouse_cd":"WH-FG","strategy_type":"ZONE","sort_order":10,"use_yn":"Y"}
+  ],
+  "putaway_rule": [
+    {"strategy_cd":"WH-RAW-FIXED","rule_sequence":10,"match_type":"ITEM_TYPE","match_item_type":"RAW","target_type":"ZONE","target_zone_cd":"Z-RAW","priority":10,"use_yn":"Y"},
+    {"strategy_cd":"WH-RAW-FIXED","rule_sequence":20,"match_type":"ALL","target_type":"RANDOM","priority":20,"use_yn":"Y"},
+    {"strategy_cd":"WH-FG-ZONE","rule_sequence":10,"match_type":"ITEM_TYPE","match_item_type":"FG","target_type":"ZONE","target_zone_cd":"Z-FG","priority":10,"use_yn":"Y"},
+    {"strategy_cd":"WH-FG-ZONE","rule_sequence":20,"match_type":"ITEM_TYPE","match_item_type":"SFG","target_type":"ZONE","target_zone_cd":"Z-SFG","priority":10,"use_yn":"Y"},
+    {"strategy_cd":"WH-FG-ZONE","rule_sequence":90,"match_type":"ALL","target_type":"RANDOM","priority":90,"use_yn":"Y"}
+  ],
+  "item_master": [
+    {"item_cd":"RAW-NAP","item_name_en":"Naphtha Feed","item_type":"RAW","product_grade":"","uom":"MT","spec":"","lot_yn":"Y","safety_stock":100,"lead_time_days":3,"use_yn":"Y"},
+    {"item_cd":"RAW-GO","item_name_en":"Gas Oil Feed","item_type":"RAW","product_grade":"","uom":"MT","spec":"","lot_yn":"Y","safety_stock":80,"lead_time_days":2,"use_yn":"Y"},
+    {"item_cd":"MDP-G1-FG","item_name_en":"MDP Grade1 Finished","item_type":"FG","product_grade":"MDP-G1","uom":"MT","spec":"Density 0.82-0.84","lot_yn":"Y","safety_stock":200,"lead_time_days":2,"use_yn":"Y"},
+    {"item_cd":"MDP-G2-FG","item_name_en":"MDP Grade2 Finished","item_type":"FG","product_grade":"MDP-G2","uom":"MT","spec":"Density 0.84-0.86","lot_yn":"Y","safety_stock":150,"lead_time_days":2,"use_yn":"Y"}
+  ],
+  "work_center_master": [
+    {"work_center_cd":"WC-1","work_center_name_en":"Distillation Area","site_cd":"SITE-1","capacity_hrs_per_day":24,"sort_order":10,"use_yn":"Y"},
+    {"work_center_cd":"WC-2","work_center_name_en":"Blending Area","site_cd":"SITE-1","capacity_hrs_per_day":16,"sort_order":20,"use_yn":"Y"},
+    {"work_center_cd":"WC-3","work_center_name_en":"Storage Area","site_cd":"SITE-1","capacity_hrs_per_day":24,"sort_order":30,"use_yn":"Y"},
+    {"work_center_cd":"WC-4","work_center_name_en":"Loading Dock","site_cd":"SITE-1","capacity_hrs_per_day":12,"sort_order":40,"use_yn":"Y"},
+    {"work_center_cd":"WC-5","work_center_name_en":"Receiving/Unload","site_cd":"SITE-1","capacity_hrs_per_day":12,"sort_order":50,"use_yn":"Y"},
+    {"work_center_cd":"WC-6","work_center_name_en":"Packaging","site_cd":"SITE-1","capacity_hrs_per_day":16,"sort_order":60,"use_yn":"Y"},
+    {"work_center_cd":"WC-7","work_center_name_en":"QC Lab","site_cd":"SITE-1","capacity_hrs_per_day":8,"sort_order":70,"use_yn":"Y"},
+    {"work_center_cd":"WC-8","work_center_name_en":"Maintenance","site_cd":"SITE-1","capacity_hrs_per_day":8,"sort_order":80,"use_yn":"Y"}
+  ],
+  "process_master": [
+    {"process_cd":"P-DIST","process_name_en":"P-Distillation","work_center_cd":"WC-1","sequence":10,"process_type":"SERIAL","next_process_cd":"P-BLEND","inspection_point_yn":"N","std_hrs_per_MT":0.5,"setup_hrs":1,"capacity_hrs_per_day":24,"use_yn":"Y"},
+    {"process_cd":"P-BLEND","process_name_en":"P-Blending","work_center_cd":"WC-2","sequence":20,"process_type":"SERIAL","next_process_cd":"P-LOAD","inspection_point_yn":"Y","std_hrs_per_MT":0.3,"setup_hrs":0.5,"capacity_hrs_per_day":16,"use_yn":"Y"},
+    {"process_cd":"P-LOAD","process_name_en":"P-Loading","work_center_cd":"WC-4","sequence":40,"process_type":"SERIAL","next_process_cd":"","inspection_point_yn":"Y","std_hrs_per_MT":0.2,"setup_hrs":0.5,"capacity_hrs_per_day":12,"use_yn":"Y"}
+  ],
+  "equipment_master": [
+    {"equipment_cd":"EQ-C01","equipment_name_en":"Column C-101","process_cd":"P-DIST","equipment_type":"COLUMN","location_cd":"AREA-A","status":"RUN","inspection_cycle_days":30,"maintenance_responsible":"MNT-01","use_yn":"Y"},
+    {"equipment_cd":"EQ-P01","equipment_name_en":"Blending Pump P-301","process_cd":"P-BLEND","equipment_type":"PUMP","location_cd":"AREA-B","status":"RUN","inspection_cycle_days":14,"maintenance_responsible":"MNT-01","use_yn":"Y"},
+    {"equipment_cd":"EQ-L01","equipment_name_en":"Loading Pump","process_cd":"P-LOAD","equipment_type":"PUMP","location_cd":"AREA-C","status":"RUN","inspection_cycle_days":7,"maintenance_responsible":"MNT-01","use_yn":"Y"}
+  ],
+  "warehouse_master": [
+    {"warehouse_cd":"WH-RAW","warehouse_name_en":"Raw Material Warehouse","warehouse_type":"MANUAL","warehouse_purpose":"PRODUCTION","site_cd":"SITE-1","use_yn":"Y"},
+    {"warehouse_cd":"WH-FG","warehouse_name_en":"Finished Goods Warehouse","warehouse_type":"AUTO","warehouse_purpose":"LOGISTICS","site_cd":"SITE-1","use_yn":"Y"}
+  ],
+  "partner_master": [
+    {"partner_cd":"SUP-001","partner_name_en":"Feed Supplier A","partner_type":"SUPPLIER","country_code":"KR","address":"","use_yn":"Y"},
+    {"partner_cd":"CUST-001","partner_name_en":"Overseas Buyer B","partner_type":"CUSTOMER","country_code":"US","address":"","use_yn":"Y"},
+    {"partner_cd":"CUST-002","partner_name_en":"Domestic Customer C","partner_type":"CUSTOMER","country_code":"KR","address":"","use_yn":"Y"}
+  ],
+  "quality_spec_master": [
+    {"spec_cd":"SPEC-DEN","spec_name_en":"Density","item_cd":"MDP-G1-FG","uom":"g/cm3","target_val":0.83,"usl":0.84,"lsl":0.82,"use_yn":"Y"},
+    {"spec_cd":"SPEC-SUL","spec_name_en":"Sulfur Content","item_cd":"MDP-G1-FG","uom":"ppm","target_val":10,"usl":50,"lsl":0,"use_yn":"Y"}
+  ],
+  "sales_order": [
+    {"id":1,"so_no":"SO-2024-001","so_line":1,"item_cd":"MDP-G1-FG","order_qty":500,"uom":"MT","due_date":"2024-03-15","customer_cd":"CUST-001","status":"CONFIRMED","remark":""},
+    {"id":2,"so_no":"SO-2024-001","so_line":2,"item_cd":"MDP-G2-FG","order_qty":300,"uom":"MT","due_date":"2024-03-20","customer_cd":"CUST-001","status":"CONFIRMED","remark":""},
+    {"id":3,"so_no":"SO-2024-002","so_line":1,"item_cd":"MDP-G1-FG","order_qty":200,"uom":"MT","due_date":"2024-03-25","customer_cd":"CUST-002","status":"CONFIRMED","remark":""}
+  ],
+  "production_order": [
+    {"id":1,"order_no":"WO-2024-001","order_line":1,"item_cd":"MDP-G1-FG","plan_qty":500,"uom":"MT","plan_start_dt":"2024-03-01","plan_end_dt":"2024-03-05","so_no":"SO-2024-001","so_line":1,"status":"RELEASED"},
+    {"id":2,"order_no":"WO-2024-002","order_line":1,"item_cd":"MDP-G2-FG","plan_qty":300,"uom":"MT","plan_start_dt":"2024-03-05","plan_end_dt":"2024-03-08","so_no":"SO-2024-001","so_line":2,"status":"RELEASED"}
+  ],
+  "production_result": [
+    {"id":1,"order_no":"WO-2024-001","lot_no":"LOT-MDP-240301-001","item_cd":"MDP-G1-FG","result_qty":500,"uom":"MT","result_dt":"2024-03-05 14:00:00","process_cd":"P-LOAD","equipment_cd":"EQ-L01","status":"COMPLETED"}
+  ],
+  "users": [
+    {"user_id":"admin","name":"관리자","dept":"IT","title":"시스템관리자","email":"admin@jscorp.com","phone":"","password":"admin","active_yn":"Y","locked_yn":"N","last_login_at":""},
+    {"user_id":"user1","name":"홍길동","dept":"생산","title":"담당","email":"user1@jscorp.com","phone":"","password":"user1","active_yn":"Y","locked_yn":"N","last_login_at":""}
+  ],
+  "roles": [
+    {"role_id":"ADMIN","role_name":"시스템관리자","description":"전체 권한"},
+    {"role_id":"PROD_PLAN","role_name":"생산계획담당","description":"작업지시·생산계획·일정 편성"},
+    {"role_id":"PROD_OP","role_name":"생산실적담당","description":"생산실적·작업완료 입력"},
+    {"role_id":"MATERIAL","role_name":"자재담당","description":"창고·입출고·재고·BOM"},
+    {"role_id":"QUALITY","role_name":"품질담당","description":"검사·불량·시정조치·SPC"},
+    {"role_id":"MAINTENANCE","role_name":"설비담당","description":"설비·보전·OEE·PM일정"},
+    {"role_id":"USER","role_name":"일반사용자","description":"조회 위주"}
+  ],
+  "user_roles": [
+    {"id":1,"user_id":"admin","role_id":"ADMIN"},
+    {"id":2,"user_id":"user1","role_id":"PROD_OP"}
+  ],
+  "role_permission": [
+    {"role_id":"ADMIN","menu_path":"/dashboard","can_view":"Y","can_add":"Y","can_edit":"Y","can_delete":"Y"},
+    {"role_id":"ADMIN","menu_path":"/system/user","can_view":"Y","can_add":"Y","can_edit":"Y","can_delete":"Y"},
+    {"role_id":"ADMIN","menu_path":"/system/auth","can_view":"Y","can_add":"Y","can_edit":"Y","can_delete":"Y"},
+    {"role_id":"ADMIN","menu_path":"/system/txn-log","can_view":"Y","can_add":"N","can_edit":"N","can_delete":"N"},
+    {"role_id":"ADMIN","menu_path":"/system/test-data","can_view":"Y","can_add":"Y","can_edit":"N","can_delete":"Y"},
+    {"role_id":"ADMIN","menu_path":"/system/master/item","can_view":"Y","can_add":"Y","can_edit":"Y","can_delete":"Y"},
+    {"role_id":"ADMIN","menu_path":"/production/order","can_view":"Y","can_add":"Y","can_edit":"Y","can_delete":"Y"},
+    {"role_id":"ADMIN","menu_path":"/production/result","can_view":"Y","can_add":"Y","can_edit":"Y","can_delete":"Y"},
+    {"role_id":"ADMIN","menu_path":"/material/warehouse","can_view":"Y","can_add":"Y","can_edit":"Y","can_delete":"Y"},
+    {"role_id":"ADMIN","menu_path":"/quality/inspection","can_view":"Y","can_add":"Y","can_edit":"Y","can_delete":"Y"},
+    {"role_id":"ADMIN","menu_path":"/equipment/master","can_view":"Y","can_add":"Y","can_edit":"Y","can_delete":"Y"},
+    {"role_id":"PROD_PLAN","menu_path":"/dashboard","can_view":"Y","can_add":"N","can_edit":"N","can_delete":"N"},
+    {"role_id":"PROD_PLAN","menu_path":"/production/order","can_view":"Y","can_add":"Y","can_edit":"Y","can_delete":"N"},
+    {"role_id":"PROD_PLAN","menu_path":"/production/result","can_view":"Y","can_add":"N","can_edit":"N","can_delete":"N"},
+    {"role_id":"PROD_PLAN","menu_path":"/planning/schedule","can_view":"Y","can_add":"Y","can_edit":"Y","can_delete":"N"},
+    {"role_id":"PROD_PLAN","menu_path":"/system/master/item","can_view":"Y","can_add":"N","can_edit":"N","can_delete":"N"},
+    {"role_id":"PROD_OP","menu_path":"/dashboard","can_view":"Y","can_add":"N","can_edit":"N","can_delete":"N"},
+    {"role_id":"PROD_OP","menu_path":"/production/order","can_view":"Y","can_add":"N","can_edit":"N","can_delete":"N"},
+    {"role_id":"PROD_OP","menu_path":"/production/result","can_view":"Y","can_add":"Y","can_edit":"Y","can_delete":"N"},
+    {"role_id":"MATERIAL","menu_path":"/dashboard","can_view":"Y","can_add":"N","can_edit":"N","can_delete":"N"},
+    {"role_id":"MATERIAL","menu_path":"/material/warehouse","can_view":"Y","can_add":"Y","can_edit":"Y","can_delete":"N"},
+    {"role_id":"MATERIAL","menu_path":"/material/stock","can_view":"Y","can_add":"N","can_edit":"N","can_delete":"N"},
+    {"role_id":"MATERIAL","menu_path":"/material/bom","can_view":"Y","can_add":"N","can_edit":"N","can_delete":"N"},
+    {"role_id":"QUALITY","menu_path":"/dashboard","can_view":"Y","can_add":"N","can_edit":"N","can_delete":"N"},
+    {"role_id":"QUALITY","menu_path":"/quality/inspection","can_view":"Y","can_add":"Y","can_edit":"Y","can_delete":"N"},
+    {"role_id":"QUALITY","menu_path":"/quality/defect","can_view":"Y","can_add":"Y","can_edit":"Y","can_delete":"N"},
+    {"role_id":"QUALITY","menu_path":"/quality/spc","can_view":"Y","can_add":"N","can_edit":"N","can_delete":"N"},
+    {"role_id":"QUALITY","menu_path":"/quality/car","can_view":"Y","can_add":"Y","can_edit":"Y","can_delete":"N"},
+    {"role_id":"MAINTENANCE","menu_path":"/dashboard","can_view":"Y","can_add":"N","can_edit":"N","can_delete":"N"},
+    {"role_id":"MAINTENANCE","menu_path":"/equipment/master","can_view":"Y","can_add":"N","can_edit":"Y","can_delete":"N"},
+    {"role_id":"MAINTENANCE","menu_path":"/equipment/maintenance","can_view":"Y","can_add":"Y","can_edit":"Y","can_delete":"N"},
+    {"role_id":"MAINTENANCE","menu_path":"/equipment/oee","can_view":"Y","can_add":"N","can_edit":"N","can_delete":"N"},
+    {"role_id":"MAINTENANCE","menu_path":"/equipment/pm-schedule","can_view":"Y","can_add":"Y","can_edit":"Y","can_delete":"N"},
+    {"role_id":"USER","menu_path":"/dashboard","can_view":"Y","can_add":"N","can_edit":"N","can_delete":"N"},
+    {"role_id":"USER","menu_path":"/production/order","can_view":"Y","can_add":"N","can_edit":"N","can_delete":"N"},
+    {"role_id":"USER","menu_path":"/production/result","can_view":"Y","can_add":"N","can_edit":"N","can_delete":"N"}
+  ],
+  "code_standard": [
+    {"code_group":"ROLE","code":"ADMIN","name_en":"System Admin","name_ko":"시스템관리자","sort_order":10,"use_yn":"Y","remark":"전체 권한"},
+    {"code_group":"ROLE","code":"PROD_PLAN","name_en":"Production Planner","name_ko":"생산계획담당","sort_order":20,"use_yn":"Y","remark":"작업지시·일정 편성"},
+    {"code_group":"ROLE","code":"PROD_OP","name_en":"Production Operator","name_ko":"생산실적담당","sort_order":30,"use_yn":"Y","remark":"생산실적 입력"},
+    {"code_group":"ROLE","code":"MATERIAL","name_en":"Material","name_ko":"자재담당","sort_order":40,"use_yn":"Y","remark":"창고·입출고·재고"},
+    {"code_group":"ROLE","code":"QUALITY","name_en":"Quality","name_ko":"품질담당","sort_order":50,"use_yn":"Y","remark":"검사·불량·시정조치"},
+    {"code_group":"ROLE","code":"MAINTENANCE","name_en":"Maintenance","name_ko":"설비담당","sort_order":60,"use_yn":"Y","remark":"설비·보전·PM"},
+    {"code_group":"ROLE","code":"USER","name_en":"User","name_ko":"일반사용자","sort_order":90,"use_yn":"Y","remark":"조회 위주"},
+    {"code_group":"ITEM_TYPE","code":"RAW","name_en":"Raw Material","name_ko":"원자재","sort_order":10,"use_yn":"Y","remark":""},
+    {"code_group":"ITEM_TYPE","code":"FG","name_en":"Finished Good","name_ko":"완제품","sort_order":30,"use_yn":"Y","remark":""},
+    {"code_group":"UOM","code":"MT","name_en":"Metric Ton","name_ko":"톤","sort_order":10,"use_yn":"Y","remark":""},
+    {"code_group":"EQUIP_TYPE","code":"REACTOR","name_en":"Reactor","name_ko":"반응기","sort_order":10,"use_yn":"Y","remark":""},
+    {"code_group":"SHIPMENT_STATUS","code":"DRAFT","name_en":"Draft","name_ko":"초안","sort_order":10,"use_yn":"Y","remark":""},
+    {"code_group":"SHIPMENT_STATUS","code":"SHIPPED","name_en":"Shipped","name_ko":"선적완료","sort_order":20,"use_yn":"Y","remark":""},
+    {"code_group":"SHIPMENT_STATUS","code":"CLOSED","name_en":"Closed","name_ko":"종료","sort_order":30,"use_yn":"Y","remark":""},
+    {"code_group":"DISPATCH_STATUS","code":"PLANNED","name_en":"Planned","name_ko":"계획","sort_order":10,"use_yn":"Y","remark":""},
+    {"code_group":"DISPATCH_STATUS","code":"CONFIRMED","name_en":"Confirmed","name_ko":"확정","sort_order":20,"use_yn":"Y","remark":""},
+    {"code_group":"DISPATCH_STATUS","code":"DEPARTED","name_en":"Departed","name_ko":"출발","sort_order":30,"use_yn":"Y","remark":""},
+    {"code_group":"DISPATCH_STATUS","code":"ARRIVED","name_en":"Arrived","name_ko":"도착","sort_order":40,"use_yn":"Y","remark":""},
+    {"code_group":"DISPATCH_STATUS","code":"COMPLETED","name_en":"Completed","name_ko":"완료","sort_order":50,"use_yn":"Y","remark":""}
+  ],
+  "vehicle_master": [
+    {"vehicle_cd":"V-01","vehicle_no":"12가 3456","vehicle_type":"트럭","tonnage":5,"volume_m3":20,"carrier_name":"한국물류","use_yn":"Y"},
+    {"vehicle_cd":"V-02","vehicle_no":"34나 7890","vehicle_type":"트럭","tonnage":10,"volume_m3":40,"carrier_name":"한국물류","use_yn":"Y"}
+  ],
+  "transaction_log": [
+    {"id":1,"log_type":"LOGIN","user_id":"admin","dt":"2024-03-01 09:00:00","menu_path":"","action":"LOGIN","detail":"성공","ip":""},
+    {"id":2,"log_type":"SCREEN","user_id":"admin","dt":"2024-03-01 09:01:00","menu_path":"/system/user","action":"VIEW","detail":"","ip":""}
+  ],
+  "location_master": [
+    {"warehouse_cd":"WH-FG","location_cd":"A-01-01","location_name_en":"Rack A-01-01","capacity_m3":20,"use_yn":"Y"},
+    {"warehouse_cd":"WH-RAW","location_cd":"R-01","location_name_en":"Zone R-01","use_yn":"Y"}
+  ],
+  "plant_master": [
+    {"plant_cd":"PLT-1","plant_name_en":"MDP Plant 1","site_cd":"SITE-1","use_yn":"Y"}
+  ],
+  "bom_master": [
+    {"parent_item_cd":"MDP-G1-FG","child_item_cd":"MDP-SFG","qty_per":1.02,"uom":"MT","sequence":10,"use_yn":"Y"}
+  ],
+  "inspection_result": [
+    {"id":1,"lot_no":"LOT-MDP-240301-001","item_cd":"MDP-G1-FG","inspection_type":"FINAL","spec_cd":"SPEC-DEN","result_val":0.831,"uom":"g/cm3","result_dt":"2024-03-05 12:00:00","pass_yn":"Y","inspector_id":"INSP-01"},
+    {"id":2,"lot_no":"LOT-MDP-240301-001","item_cd":"MDP-G1-FG","inspection_type":"FINAL","spec_cd":"SPEC-SUL","result_val":8,"uom":"ppm","result_dt":"2024-03-05 12:10:00","pass_yn":"Y","inspector_id":"INSP-01"}
+  ],
+  "defect_record": [
+    {"id":1,"lot_no":"LOT-MDP-240301-001","item_cd":"MDP-G1-FG","defect_type":"Sulfur","defect_qty":2,"record_dt":"2024-03-05","process_cd":"P-LOAD","disposition":"REWORK","remark":""}
+  ],
+  "corrective_action": [
+    {"id":1,"car_no":"CAR-2024-001","lot_no":"LOT-MDP-240301-001","item_cd":"MDP-G1-FG","issue_dt":"2024-03-05","description":"Sulfur content deviation","root_cause":"Feed variation","action":"Adjust blend ratio","status":"CLOSED","close_dt":"2024-03-06"}
+  ],
+  "equipment_maintenance": [
+    {"id":1,"equipment_cd":"EQ-C01","maintenance_type":"PREVENTIVE","plan_dt":"2024-03-01","done_dt":"2024-03-01","result":"OK","remark":""},
+    {"id":2,"equipment_cd":"EQ-P01","maintenance_type":"PREVENTIVE","plan_dt":"2024-03-10","done_dt":"2024-03-10","result":"OK","remark":""}
+  ],
+  "process_spec": [
+    {"id":1,"process_cd":"P-BLEND","spec_cd":"SPEC-DEN","target_val":0.83,"usl":0.86,"lsl":0.8,"use_yn":"Y"}
+  ],
+  "dispatch_order": [
+    {"id":1,"dispatch_no":"DP-2024-001","so_no":"SO-2024-001","shipment_id":1,"vehicle_cd":"V-01","plan_dt":"2024-03-06","from_location":"공장","to_location":"부산항","status":"COMPLETED","depart_dt":"2024-03-06 08:00:00","arrive_dt":"2024-03-06 14:00:00"}
+  ],
+  "shipment": [
+    {"id":1,"so_no":"SO-2024-001","shipment_dt":"2024-03-06","customer_cd":"CUST-001","lot_no":"LOT-MDP-240301-001","item_cd":"MDP-G1-FG","qty":500,"status":"SHIPPED"}
+  ],
+  "warehouse_transaction": [
+    {"id":1,"transaction_no":"WT-2024-001","transaction_type":"IN","warehouse_cd":"WH-RAW","location_cd":"R-01","item_cd":"RAW-NAP","lot_no":"","qty":100,"transaction_dt":"2024-03-01 08:00:00","ref_type":"PO","ref_no":"PO-R-001"},
+    {"id":2,"transaction_no":"WT-2024-002","transaction_type":"OUT","warehouse_cd":"WH-RAW","location_cd":"R-01","item_cd":"RAW-NAP","lot_no":"","qty":50,"transaction_dt":"2024-03-02 09:00:00","ref_type":"WO","ref_no":"WO-2024-001"}
+  ]
+}

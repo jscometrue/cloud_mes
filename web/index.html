@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSCORP MES</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-box">
+      <h1 class="login-title">JSCORP MES</h1>
+      <p class="login-subtitle">로그인</p>
+      <form id="loginForm" class="login-form">
+        <div class="form-field">
+          <label for="loginUserId">사용자 ID</label>
+          <input type="text" id="loginUserId" name="user_id" placeholder="user_id" required autocomplete="username">
+        </div>
+        <div class="form-field">
+          <label for="loginPassword">비밀번호</label>
+          <input type="password" id="loginPassword" name="password" placeholder="비밀번호" autocomplete="current-password">
+        </div>
+        <div class="form-field login-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="loginSimple" name="simple">
+            <span>비밀번호 생략 (간편 로그인)</span>
+          </label>
+        </div>
+        <div class="form-field login-actions">
+          <button type="submit" class="btn-login">로그인</button>
+          <button type="button" id="btnFingerprintLogin" class="btn-fingerprint-login" title="사용자 ID 입력 후 지문 인식">
+            <svg class="fingerprint-icon" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+              <path d="M12 11c1.66 0 3 1.34 3 3v4c0 .55-.45 1-1 1s-1-.45-1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .55-.45 1-1 1s-1-.45-1-1v-4c0-1.66 1.34-3 3-3z"/>
+              <path d="M12 1C8.14 1 5 4.14 5 8v1c0 .55.45 1 1 1s1-.45 1-1V8c0-2.76 2.24-5 5-5s5 2.24 5 5v1c0 .55.45 1 1 1s1-.45 1-1V8c0-3.86-3.14-7-7-7z"/>
+            </svg>
+            지문 인식 로그인
+          </button>
+        </div>
+        <p id="loginError" class="login-error hidden"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="appMain" class="hidden">
+  <header class="app-header">
+    <div class="header-left">
+      <h1 class="company-name">JSCORP</h1>
+      <nav class="top-nav" id="topNav"></nav>
+    </div>
+    <div class="header-right">
+      <span class="current-user" id="currentUserLabel"></span>
+      <button type="button" class="btn-personalize" id="btnPersonalize" title="개인화 설정">⚙ 개인화</button>
+      <button type="button" class="btn-logout" id="btnLogout" title="로그아웃">로그아웃</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <aside class="sub-menu-panel" id="subMenuPanel"></aside>
+    <section class="content-area" id="contentArea">
+      <div class="welcome" id="welcome">
+        <p>JSCORP MES에 오신 것을 환영합니다.</p>
+        <p>상단 메뉴에서 기능을 선택하세요.</p>
+      </div>
+      <div class="page-content hidden" id="pageContent"></div>
+    </section>
+  </main>
+
+  <div class="personalize-overlay hidden" id="personalizeOverlay">
+    <div class="personalize-panel">
+      <h2>개인화 설정</h2>
+      <div class="personalize-section">
+        <label>레이아웃</label>
+        <select id="optLayout">
+          <option value="default">기본</option>
+          <option value="compact">컴팩트</option>
+          <option value="wide">와이드</option>
+        </select>
+      </div>
+      <div class="personalize-section">
+        <label>폰트 색상</label>
+        <input type="color" id="optFontColor" value="#ffffff">
+        <span id="fontColorHex">#ffffff</span>
+      </div>
+      <div class="personalize-section">
+        <label>폰트 크기</label>
+        <select id="optFontSize">
+          <option value="12">12px</option>
+          <option value="13" selected>13px</option>
+          <option value="14">14px</option>
+          <option value="15">15px</option>
+          <option value="16">16px</option>
+        </select>
+      </div>
+      <div class="personalize-section">
+        <label>배경 색상</label>
+        <input type="color" id="optBgColor" value="#000000">
+        <span id="bgColorHex">#000000</span>
+      </div>
+      <div class="personalize-section personalize-fingerprint">
+        <label>지문 인식</label>
+        <p class="personalize-desc">로그인 시 지문으로 바로 로그인할 수 있습니다. 최대 3개까지 등록 가능합니다.</p>
+        <div id="fingerprintUserLabel" class="fingerprint-user"></div>
+        <div id="fingerprintList" class="fingerprint-list"></div>
+        <div class="fingerprint-actions">
+          <button type="button" class="btn-add" id="btnFingerprintRegister" title="지문 추가 등록">지문 등록</button>
+          <button type="button" class="btn-cancel" id="btnFingerprintTest" title="등록된 지문으로 인식 테스트">지문 인식 테스트</button>
+        </div>
+      </div>
+      <div class="personalize-actions">
+        <button type="button" class="btn-apply" id="btnApplyPersonalize">적용</button>
+        <button type="button" class="btn-reset" id="btnResetPersonalize">초기화</button>
+        <button type="button" class="btn-close" id="btnClosePersonalize">닫기</button>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="js/db.js"></script>
+  <script src="js/webauthn.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/help.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/system-views.js"></script>
+  <script src="js/wms-logic.js"></script>
+  <script src="js/mes-views.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

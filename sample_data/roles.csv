@@ -1,0 +1,7 @@
+role_id,role_name,description
+ADMIN,시스템관리자,전체 권한
+USER,일반사용자,조회/등록/수정
+QUALITY,품질담당,품질 모듈 권한
+PRODUCTION,생산담당,생산 모듈 권한
+WAREHOUSE,자재담당,자재 모듈 권한
+PLANNER,계획담당,계획 모듈 권한

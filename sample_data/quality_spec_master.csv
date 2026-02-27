@@ -1,0 +1,21 @@
+spec_cd,spec_name_en,item_cd,uom,target_val,usl,lsl,use_yn
+SPEC-DEN,Density,MDP-G1-FG,g/cm3,0.83,0.84,0.82,Y
+SPEC-SUL,Sulfur Content,MDP-G1-FG,ppm,10,50,0,Y
+SPEC-FP,Flash Point,MDP-G1-FG,DEGC,60,80,55,Y
+SPEC-DEN2,Density,MDP-G2-FG,g/cm3,0.85,0.86,0.84,Y
+SPEC-SUL2,Sulfur Content,MDP-G2-FG,ppm,15,60,0,Y
+SPEC-DEN3,Density,MDP-G3-FG,g/cm3,0.87,0.88,0.86,Y
+SPEC-VIS,Viscosity,MDP-G1-FG,cP,5,10,2,Y
+SPEC-COLOR,Color,MDP-G1-FG,APHA,10,20,0,Y
+SPEC-WATER,Water Content,MDP-G1-FG,ppm,50,200,0,Y
+SPEC-ASH,Ash Content,MDP-G1-FG,ppm,10,50,0,Y
+SPEC-PH,pH Value,MDP-G1-FG,,7,8,6,Y
+SPEC-SUL3,Sulfur Content,MDP-G3-FG,ppm,20,70,0,Y
+SPEC-DEN4,Density,FG-01,g/cm3,0.82,0.84,0.8,Y
+SPEC-SUL4,Sulfur Content,FG-01,ppm,12,55,0,Y
+SPEC-DEN5,Density,FG-02,g/cm3,0.85,0.87,0.83,Y
+SPEC-FP2,Flash Point,FG-02,DEGC,65,85,55,Y
+SPEC-DEN6,Density,FG-03,g/cm3,0.87,0.89,0.85,Y
+SPEC-VIS2,Viscosity,FG-03,cP,6,12,3,Y
+SPEC-DEN7,Density,FG-04,g/cm3,0.83,0.85,0.81,Y
+SPEC-SUL5,Sulfur Content,FG-04,ppm,8,45,0,Y

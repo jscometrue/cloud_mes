@@ -1,0 +1,11 @@
+node_modules/
+electron/node_modules/
+electron/dist/
+dist/
+npm-debug.log*
+yarn-error.log*
+*.log
+.DS_Store
+Thumbs.db
+*.env
+

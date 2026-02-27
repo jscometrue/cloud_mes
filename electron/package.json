@@ -1,0 +1,38 @@
+{
+  "name": "jscorp-mes-desktop",
+  "version": "1.0.0",
+  "description": "JSCORP MES 웹앱을 감싸는 Electron 실행 파일",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "build": {
+    "appId": "com.jscorp.mes",
+    "productName": "JSCORP MES",
+    "directories": {
+      "output": "dist"
+    },
+    "files": ["main.js", "preload.js"],
+    "extraResources": [
+      {
+        "from": "../web",
+        "to": "web"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico",
+      "signAndEditExecutable": false
+    }
+  },
+  "devDependencies": {
+    "electron": "^40.4.1",
+    "electron-builder": "^26.7.0"
+  }
+}

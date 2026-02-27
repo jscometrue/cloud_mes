@@ -1,0 +1,31 @@
+code_group,code,name_en,name_ko,sort_order,use_yn
+ITEM_TYPE,RAW,Raw Material,원자재,10,Y
+ITEM_TYPE,SFG,Semi-Finished,반제품,20,Y
+ITEM_TYPE,FG,Finished Good,완제품,30,Y
+PRODUCT_GRADE,MDP-G1,MDP Grade 1,MDP 1등급,10,Y
+PRODUCT_GRADE,MDP-G2,MDP Grade 2,MDP 2등급,20,Y
+PRODUCT_GRADE,MDP-G3,MDP Grade 3,MDP 3등급,30,Y
+UOM,MT,Metric Ton,톤,10,Y
+UOM,KL,Kilo Liter,킬로리터,20,Y
+UOM,BBL,Barrel,배럴,30,Y
+UOM,KG,Kilogram,킬로그램,40,Y
+IO_TYPE,IN,Inbound,입고,10,Y
+IO_TYPE,OUT,Outbound,출고,20,Y
+WH_TYPE,AUTO,Automatic,자동창고,10,Y
+WH_TYPE,MANUAL,Manual,수동창고,20,Y
+WH_PURPOSE,PRODUCTION,Production,생산창고,10,Y
+WH_PURPOSE,LOGISTICS,Logistics,물류창고,20,Y
+LOT_YN,Y,Yes,예,10,Y
+LOT_YN,N,No,아니오,20,Y
+USE_YN,Y,Use,사용,10,Y
+USE_YN,N,Not Use,미사용,20,Y
+PARTNER_TYPE,SUPPLIER,Supplier,공급처,10,Y
+PARTNER_TYPE,CUSTOMER,Customer,고객,20,Y
+PARTNER_TYPE,CARRIER,Carrier,운송사,30,Y
+COUNTRY_CODE,KR,Korea,한국,10,Y
+COUNTRY_CODE,US,United States,미국,20,Y
+PROCESS_TYPE,SERIAL,Serial,순차,10,Y
+PROCESS_TYPE,PARALLEL,Parallel,병렬,20,Y
+COUNTRY_CODE,CN,China,중국,30,Y
+COUNTRY_CODE,JP,Japan,일본,40,Y
+COUNTRY_CODE,VN,Vietnam,베트남,50,Y

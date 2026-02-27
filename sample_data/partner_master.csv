@@ -1,0 +1,21 @@
+partner_cd,partner_name_en,partner_type,country_code,address,use_yn
+SUP-001,Feed Supplier A,SUPPLIER,KR,Seoul Korea,Y
+CUST-001,Overseas Buyer B,CUSTOMER,US,Houston USA,Y
+CUST-002,Domestic Customer C,CUSTOMER,KR,Busan Korea,Y
+CARR-001,Logistics Co D,CARRIER,KR,Incheon Korea,Y
+SUP-002,Supplier E,SUPPLIER,CN,Shanghai China,Y
+CUST-003,Customer F,CUSTOMER,JP,Tokyo Japan,Y
+CARR-002,Carrier G,CARRIER,KR,Busan Korea,Y
+SUP-003,Supplier H,SUPPLIER,US,Houston USA,Y
+CUST-004,Customer I,CUSTOMER,VN,Hanoi Vietnam,Y
+SUP-004,Supplier J,SUPPLIER,KR,Ulsan Korea,Y
+CUST-005,Customer K,CUSTOMER,KR,Seoul Korea,Y
+CARR-003,Carrier L,CARRIER,JP,Osaka Japan,Y
+SUP-005,Supplier M,SUPPLIER,CN,Beijing China,Y
+CUST-006,Customer N,CUSTOMER,US,Los Angeles USA,Y
+SUP-006,Supplier O,SUPPLIER,KR,Yeosu Korea,Y
+CUST-007,Customer P,CUSTOMER,CN,Shanghai China,Y
+CARR-004,Carrier Q,CARRIER,KR,Busan Korea,Y
+SUP-007,Supplier R,SUPPLIER,VN,Ho Chi Minh Vietnam,Y
+CUST-008,Customer S,CUSTOMER,JP,Yokohama Japan,Y
+SUP-008,Supplier T,SUPPLIER,KR,Daegu Korea,Y

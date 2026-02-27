@@ -1,0 +1,24 @@
+warehouse_cd,location_cd,location_name_en,capacity,use_yn
+WH-FG,A-01-01,Rack A-01-01,20,Y
+WH-FG,A-01-02,Rack A-01-02,20,Y
+WH-FG,A-01-03,Rack A-01-03,20,Y
+WH-FG,A-02-01,Rack A-02-01,20,Y
+WH-FG,A-02-02,Rack A-02-02,20,Y
+WH-RAW,R-01,Zone R-01,,Y
+WH-RAW,R-02,Zone R-02,,Y
+WH-RAW,R-03,Zone R-03,,Y
+WH-TANK,TK-01,Tank Location TK-01,1000,Y
+WH-TANK,TK-02,Tank Location TK-02,1000,Y
+WH-TANK,TK-03,Tank Location TK-03,1000,Y
+WH-01,LOC-01,Location 01,50,Y
+WH-01,LOC-02,Location 02,50,Y
+WH-02,LOC-01,Location 01,100,Y
+WH-02,LOC-02,Location 02,100,Y
+WH-03,LOC-01,Location 01,75,Y
+WH-04,LOC-01,Location 01,60,Y
+WH-05,LOC-01,Location 01,80,Y
+WH-06,LOC-01,Location 01,40,Y
+WH-07,LOC-01,Location 01,55,Y
+WH-08,LOC-01,Location 01,70,Y
+WH-09,LOC-01,Location 01,90,Y
+WH-10,LOC-01,Location 01,45,Y

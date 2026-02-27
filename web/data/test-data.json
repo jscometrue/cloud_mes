@@ -1,0 +1,60 @@
+{
+  "item_master": [
+    {"item_cd":"TEST-FG-01","item_name_en":"E2E Test Finished Good","item_type":"FG","uom":"MT","lot_yn":"Y","safety_stock":10,"use_yn":"Y"},
+    {"item_cd":"TEST-RAW-01","item_name_en":"E2E Test Raw","item_type":"RAW","uom":"MT","lot_yn":"Y","safety_stock":5,"use_yn":"Y"}
+  ],
+  "work_center_master": [
+    {"work_center_cd":"TEST-WC-01","work_center_name_en":"E2E Test Work Center","site_cd":"SITE-1","capacity_hrs_per_day":8,"sort_order":99,"use_yn":"Y"}
+  ],
+  "process_master": [
+    {"process_cd":"TEST-PROC-01","process_name_en":"E2E Test Process","work_center_cd":"TEST-WC-01","sequence":99,"process_type":"SERIAL","use_yn":"Y"}
+  ],
+  "equipment_master": [
+    {"equipment_cd":"TEST-EQ-01","equipment_name_en":"E2E Test Equipment","process_cd":"TEST-PROC-01","equipment_type":"OTHER","status":"IDLE","use_yn":"Y"}
+  ],
+  "warehouse_master": [
+    {"warehouse_cd":"TEST-WH-01","warehouse_name_en":"E2E Test Warehouse","warehouse_type":"MANUAL","warehouse_purpose":"PRODUCTION","site_cd":"SITE-1","use_yn":"Y"}
+  ],
+  "location_master": [
+    {"warehouse_cd":"TEST-WH-01","location_cd":"TEST-LOC-01","location_name_en":"E2E Test Location","use_yn":"Y"}
+  ],
+  "partner_master": [
+    {"partner_cd":"TEST-CUST-01","partner_name_en":"E2E Test Customer","partner_type":"CUSTOMER","country_code":"KR","use_yn":"Y"}
+  ],
+  "quality_spec_master": [
+    {"spec_cd":"TEST-SPEC-01","spec_name_en":"E2E Test Spec","item_cd":"TEST-FG-01","uom":"MT","target_val":1,"usl":1.1,"lsl":0.9,"use_yn":"Y"}
+  ],
+  "sales_order": [
+    {"so_no":"TEST-SO-01","so_line":1,"item_cd":"TEST-FG-01","order_qty":100,"uom":"MT","due_date":"2025-12-31","customer_cd":"TEST-CUST-01","status":"DRAFT"}
+  ],
+  "production_order": [
+    {"order_no":"TEST-WO-01","order_line":1,"item_cd":"TEST-FG-01","plan_qty":100,"uom":"MT","plan_start_dt":"2025-06-01","plan_end_dt":"2025-06-05","status":"DRAFT"}
+  ],
+  "production_result": [
+    {"order_no":"TEST-WO-01","lot_no":"TEST-LOT-01","item_cd":"TEST-FG-01","result_qty":50,"uom":"MT","result_dt":"2025-06-01 10:00:00","process_cd":"TEST-PROC-01","equipment_cd":"TEST-EQ-01","status":"COMPLETED"}
+  ],
+  "warehouse_transaction": [
+    {"transaction_no":"TEST-WT-01","transaction_type":"IN","warehouse_cd":"TEST-WH-01","location_cd":"TEST-LOC-01","item_cd":"TEST-FG-01","lot_no":"TEST-LOT-01","qty":50,"transaction_dt":"2025-06-01 10:00:00","ref_type":"PO","ref_no":"TEST-WO-01"}
+  ],
+  "inspection_result": [
+    {"lot_no":"TEST-LOT-01","item_cd":"TEST-FG-01","inspection_type":"FINAL","spec_cd":"TEST-SPEC-01","result_val":1,"uom":"MT","result_dt":"2025-06-01 12:00:00","pass_yn":"Y","inspector_id":"admin"}
+  ],
+  "defect_record": [
+    {"lot_no":"TEST-LOT-01","item_cd":"TEST-FG-01","defect_type":"Other","defect_qty":1,"record_dt":"2025-06-01","process_cd":"TEST-PROC-01","disposition":"SCRAP"}
+  ],
+  "corrective_action": [
+    {"car_no":"TEST-CAR-01","lot_no":"TEST-LOT-01","item_cd":"TEST-FG-01","issue_dt":"2025-06-01","description":"E2E test","status":"OPEN"}
+  ],
+  "equipment_maintenance": [
+    {"equipment_cd":"TEST-EQ-01","maintenance_type":"PREVENTIVE","plan_dt":"2025-06-01","done_dt":"2025-06-01","result":"OK","remark":"E2E test"}
+  ],
+  "bom_master": [
+    {"parent_item_cd":"TEST-FG-01","child_item_cd":"TEST-RAW-01","qty_per":1,"uom":"MT","sequence":10,"use_yn":"Y"}
+  ],
+  "putaway_strategy": [
+    {"strategy_cd":"TEST-STRAT-01","strategy_name":"E2E Test Strategy","warehouse_cd":"TEST-WH-01","strategy_type":"FIXED","sort_order":99,"use_yn":"Y"}
+  ],
+  "code_standard": [
+    {"code_group":"TEST_E2E","code":"TEST01","name_en":"E2E Test Code","name_ko":"E2E 테스트코드","sort_order":99,"use_yn":"Y","remark":"테스트용"}
+  ]
+}

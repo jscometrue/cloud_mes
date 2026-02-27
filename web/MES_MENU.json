@@ -1,0 +1,832 @@
+{
+  "title": "MDP 제조·수출 MES 메뉴 구성",
+  "version": "1.1",
+  "description": "제조 및 수출 회사 MES S/W 개발용 메뉴 및 기능 정의. 모든 프로세스는 ERP 영업 오더(Sales Order)와 연계하여 관리됨.",
+  "erpIntegration": {
+    "scope": "ERP 영업 오더 연계",
+    "description": "계획·생산·자재·품질·출하·배차·수출서류·물류 전 단계에서 영업 오더(SO) 번호로 연계·추적·실적 반영"
+  },
+  "sampleData": {
+    "folder": "sample_data",
+    "industry": "Petrochemical / MDP",
+    "masterFiles": ["code_standard.csv", "common_code.csv", "item_master.csv", "process_master.csv", "equipment_master.csv", "warehouse_master.csv", "location_master.csv", "partner_master.csv", "quality_spec_master.csv", "plant_master.csv", "bom_master.csv"],
+    "transactionFiles": ["sales_order.csv", "production_order.csv", "production_result.csv", "inspection_result.csv", "warehouse_transaction.csv"],
+    "mappingFile": "upload_template_mapping.json",
+    "uploadMenuPath": "/system/data-upload"
+  },
+  "processDiagram": {
+    "description": "ERP SO 기반 MES 프로세스 흐름 및 메뉴 구조 도식",
+    "flowSummary": ["ERP SO → 계획/스케줄 → 자재·재고 → 생산관리 → 품질관리 → 수출/물류(출하·배차·서류·물류) → ERP 실적 반영"],
+    "mermaidFlow": "flowchart LR: ERP[영업 오더]-->계획; 계획-->생산; 생산-->품질; 품질-->출하; 출하-->배차; 배차-->수출서류; 수출서류-->물류; 물류-->ERP실적",
+    "menuTreeSummary": "대시보드|생산(작업지시·실적·이력)|품질(검사·불량·SPC·CAR)|설비(마스터·보전·OEE)|자재(창고·입출고·재고·BOM)|공정(마스터·스펙)|계획(생산·긴급SO반영·자동화·시뮬레이션·MRP)|추적(Lot·리포트)|수출(출하·배차·서류·물류)|리포트(KPI·사용자)|시스템(사용자·권한·로그·기준정보)"
+  },
+  "menus": [
+    {
+      "id": "dashboard",
+      "name": "대시보드",
+      "path": "/dashboard",
+      "icon": "dashboard",
+      "functions": [
+        "ERP 영업 오더(SO) 대비 생산·출하 현황 요약",
+        "실시간 생산 현황 요약",
+        "일별/주별/월별 생산 실적 차트",
+        "설비 가동률·OEE 요약",
+        "품질 지표 요약 (불량률, 수율)",
+        "작업 지시 대기·진행·완료 현황",
+        "알람/이상 발생 현황"
+      ],
+      "children": []
+    },
+    {
+      "id": "production",
+      "name": "생산관리",
+      "path": "/production",
+      "icon": "factory",
+      "functions": [
+        "ERP 영업 오더(SO) 연계 작업 지시·실적",
+        "작업 지시 생성·조회·수정·취소",
+        "작업 시작/종료·실적 등록",
+        "Lot/바코드 기반 이력 관리",
+        "공정별 실적·이동 현황",
+        "생산 이력 조회·추적"
+      ],
+      "children": [
+        {
+          "id": "production-order",
+          "name": "작업지시",
+          "path": "/production/order",
+          "functions": ["ERP SO 번호 연계·지시 연결", "지시 등록", "지시 조회", "지시 수정/취소", "우선순위 관리"]
+        },
+        {
+          "id": "production-result",
+          "name": "생산실적",
+          "path": "/production/result",
+          "functions": ["실적 등록", "실적 조회", "수량/불량 구분", "공정별 실적", "생산 실적 ERP 전송(SO 반영)"]
+        },
+        {
+          "id": "production-history",
+          "name": "생산이력",
+          "path": "/production/history",
+          "functions": ["Lot 이력 조회", "바코드 추적", "이동 이력", "이력 엑셀 출력"]
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "name": "품질관리",
+      "path": "/quality",
+      "icon": "quality",
+      "functions": [
+        "검사·출검에 ERP SO/Lot 연계",
+        "입검·공정검·출검 등록·조회",
+        "불량 유형·수량 등록",
+        "SPC(관리도)·품질 분석",
+        "시정조치(CAR) 등록·추적",
+        "검사 기준서·규격 관리"
+      ],
+      "children": [
+        {
+          "id": "quality-inspection",
+          "name": "검사관리",
+          "path": "/quality/inspection",
+          "functions": ["입고검사", "공정검사", "최종검사", "검사 결과 등록/조회"]
+        },
+        {
+          "id": "quality-defect",
+          "name": "불량관리",
+          "path": "/quality/defect",
+          "functions": ["불량 등록", "불량 유형 코드", "불량 통계", "재작업/폐기 처리"]
+        },
+        {
+          "id": "quality-spc",
+          "name": "SPC/분석",
+          "path": "/quality/spc",
+          "functions": ["관리도", "Cpk 분석", "품질 리포트", "트렌드 분석"]
+        },
+        {
+          "id": "quality-coa",
+          "name": "COA/성적서",
+          "path": "/quality/coa",
+          "functions": ["품목·LOT별 검사 결과 COA 생성", "COA 미리보기 및 인쇄(PDF 저장)"]
+        },
+        {
+          "id": "quality-car",
+          "name": "시정조치",
+          "path": "/quality/car",
+          "functions": ["CAR 등록", "원인분석", "조치 이력", "종료 확인"]
+        },
+        {
+          "id": "quality-inspection-plan",
+          "name": "검사 계획",
+          "path": "/quality/inspection-plan",
+          "functions": ["품목별·공정별 검사 계획", "샘플링 규칙"]
+        },
+        {
+          "id": "quality-hold",
+          "name": "품질 보류/해제",
+          "path": "/quality/hold",
+          "functions": ["Hold/Release 워크플로우", "Lot 보류·해제"]
+        },
+        {
+          "id": "quality-calibration",
+          "name": "교정관리",
+          "path": "/quality/calibration",
+          "functions": ["계측기 교정 주기·이력"]
+        }
+      ]
+    },
+    {
+      "id": "equipment",
+      "name": "설비관리",
+      "path": "/equipment",
+      "icon": "settings",
+      "functions": [
+        "설비 마스터·가동 현황",
+        "점검·보전 일정 및 이력",
+        "OEE 계산·분석",
+        "고장/이상 등록·대응"
+      ],
+      "children": [
+        {
+          "id": "equipment-master",
+          "name": "설비마스터",
+          "path": "/equipment/master",
+          "functions": ["설비 등록", "설비 조회", "공정 연결", "설비 상태"]
+        },
+        {
+          "id": "equipment-maintenance",
+          "name": "보전관리",
+          "path": "/equipment/maintenance",
+          "functions": ["점검 계획", "보전 이력", "부품 교체 이력", "예방 보전"]
+        },
+        {
+          "id": "equipment-oee",
+          "name": "OEE/가동률",
+          "path": "/equipment/oee",
+          "functions": ["가동률", "성능률", "양품률", "OEE 대시보드"]
+        },
+        {
+          "id": "equipment-runtime",
+          "name": "가동/비가동 이력",
+          "path": "/equipment/runtime",
+          "functions": ["설비별 가동/비가동 시간·사유 기록"]
+        },
+        {
+          "id": "equipment-failure",
+          "name": "고장 관리",
+          "path": "/equipment/failure",
+          "functions": ["고장 등록", "MTTR/MTBF 분석"]
+        },
+        {
+          "id": "equipment-history",
+          "name": "설비 이력 통합",
+          "path": "/equipment/history",
+          "functions": ["운전·고장·보전 통합 조회"]
+        },
+        {
+          "id": "equipment-pm-schedule",
+          "name": "PM 스케줄",
+          "path": "/equipment/pm-schedule",
+          "functions": ["예방보전 스케줄", "기한 초과 알람"]
+        }
+      ]
+    },
+    {
+      "id": "material",
+      "name": "자재/재고관리",
+      "path": "/material",
+      "icon": "inventory",
+      "functions": [
+        "출고 시 ERP SO·출하 지시 연동",
+        "자동·수동 창고 등록",
+        "실시간 입출고·재고 관리",
+        "자재 입고·출고·재고 조회",
+        "BOM(자료명세서) 관리",
+        "로트/시리얼 추적",
+        "재고 실사·조정"
+      ],
+      "children": [
+        {
+          "id": "material-warehouse-register",
+          "name": "창고등록",
+          "path": "/material/warehouse/register",
+          "functions": [
+            "자동창고(AS/RS) 등록",
+            "수동창고 등록",
+            "창고 유형·구역·로케이션 관리",
+            "자동창고 WMS/제어기 연동 설정",
+            "창고별 사용 여부·정렬 순서"
+          ]
+        },
+        {
+          "id": "material-putaway-strategy",
+          "name": "적치전략 관리",
+          "path": "/material/putaway-strategy",
+          "functions": [
+            "적치전략(고정/구역/무작위) 정의",
+            "품목·품목유형별 적치 규칙",
+            "입고 시 적치 위치 자동 제안"
+          ]
+        },
+        {
+          "id": "material-warehouse",
+          "name": "실시간 입출고",
+          "path": "/material/warehouse",
+          "functions": [
+            "실시간 입고 등록·확정",
+            "적치 제안 반영 입고",
+            "실시간 출고 등록·확정(SO·출하지시 연동)",
+            "입출고 이력 실시간 조회",
+            "바코드/RF 단말 연동",
+            "자동창고 입출고 지시·완료 반영",
+            "수동창고 수기·스캔 등록"
+          ]
+        },
+        {
+          "id": "material-stock-alarm",
+          "name": "재고 알람",
+          "path": "/material/stock-alarm",
+          "functions": ["안전재고·최대재고 기준 자동 알람"]
+        },
+        {
+          "id": "material-stock",
+          "name": "실시간 재고관리",
+          "path": "/material/stock",
+          "functions": [
+            "창고별·로케이션별 실시간 재고 조회",
+            "재고 변동 실시간 반영·알람",
+            "재고 부족/초과 알람 설정",
+            "실사·조정 및 반영",
+            "재고 이력·추적"
+          ]
+        },
+        {
+          "id": "material-bom",
+          "name": "BOM관리",
+          "path": "/material/bom",
+          "functions": ["BOM 등록", "BOM 조회", "버전 관리", "소요량 계산"]
+        },
+        {
+          "id": "material-cycle-count",
+          "name": "실사 계획",
+          "path": "/material/cycle-count",
+          "functions": ["실사 계획·실행·차이 조정"]
+        },
+        {
+          "id": "material-picking",
+          "name": "피킹 리스트",
+          "path": "/material/picking",
+          "functions": ["SO/출고 기반 피킹 목록 생성·조회·출고 반영"]
+        },
+        {
+          "id": "material-serial",
+          "name": "시리얼 추적",
+          "path": "/material/serial",
+          "functions": ["warehouse_transaction.serial_no 기준 시리얼 이력 조회", "시리얼별 입출고·현재 재고 확인"]
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "name": "공정관리",
+      "path": "/process",
+      "icon": "layers",
+      "functions": [
+        "공정·작업장 마스터",
+        "공정별 스펙·작업표준",
+        "라우팅(경로) 관리"
+      ],
+      "children": [
+        {
+          "id": "process-work-center",
+          "name": "작업장마스터",
+          "path": "/process/work-center",
+          "functions": ["작업장 등록", "가용시간·사이트", "공정그룹"]
+        },
+        {
+          "id": "process-master",
+          "name": "공정마스터",
+          "path": "/process/master",
+          "functions": ["공정 등록", "공정유형(SERIAL/PARALLEL)", "다음공정·검사포인트", "순서/연결"]
+        },
+        {
+          "id": "process-routing",
+          "name": "공정 라우팅",
+          "path": "/process/routing",
+          "functions": ["품목별 공정 경로 정의", "대체라우팅·병렬공정", "Setup/Run 시간"]
+        },
+        {
+          "id": "process-workflow",
+          "name": "공정 흐름도",
+          "path": "/process/workflow",
+          "functions": ["품목별·공정별 흐름 시각화", "라우팅 경로 다이어그램"]
+        },
+        {
+          "id": "process-spec",
+          "name": "공정스펙",
+          "path": "/process/spec",
+          "functions": ["스펙 등록", "작업표준", "검사기준 연결"]
+        },
+        {
+          "id": "process-sop",
+          "name": "작업지시서(SOP)",
+          "path": "/process/sop",
+          "functions": ["전자 작업지시서", "이미지·동영상 작업표준"]
+        }
+      ]
+    },
+    {
+      "id": "planning",
+      "name": "계획/스케줄",
+      "path": "/planning",
+      "icon": "calendar",
+      "functions": [
+        "ERP 영업 오더(SO) 수신·반영",
+        "긴급 영업오더 변경 시 생산 자동 반영",
+        "SO 기준 생산 계획 수립·편성",
+        "기존 데이터 기반 생산계획 자동화",
+        "생산계획 시뮬레이션",
+        "일정/캘린더 뷰",
+        "자재 소요 계획(MRP 연동)"
+      ],
+      "children": [
+        {
+          "id": "planning-schedule",
+          "name": "생산계획",
+          "path": "/planning/schedule",
+          "functions": ["ERP SO 수신·반영", "SO별 계획 등록", "일정 편성", "부하 조회", "계획→작업지시"]
+        },
+        {
+          "id": "planning-urgent-so",
+          "name": "긴급 영업오더 반영",
+          "path": "/planning/urgent-so",
+          "functions": [
+            "ERP 긴급 SO 변경 실시간 수신(인터페이스·수동 반영 트리거)",
+            "변경 유형별 자동 반영(수량·납기·품목·추가·취소)",
+            "생산계획 자동 재편성·반영(즉시/배치)",
+            "작업지시 자동 반영(신규·수정·취소·우선순위 조정)",
+            "진행 중 작업지시 영향 분석·알람·재배정",
+            "자재 소요(MRP) 자동 재산출·알람",
+            "긴급 반영 이력 조회·승인(선택)·롤백"
+          ]
+        },
+        {
+          "id": "planning-automation",
+          "name": "생산계획 자동화",
+          "path": "/planning/automation",
+          "functions": [
+            "기존 실적 데이터 기반 자동 편성(실적 리드타임·수율 반영)",
+            "재고·안전재고·SO 미착 수량 기반 자동 계획 산출",
+            "설비 가동률·공정별 표준시간·캘린더 기반 부하 자동 계산",
+            "우선순위 규칙(납기·SO순·긴급도) 적용 자동 정렬",
+            "자동 편성 결과 검토·수정·확정",
+            "주기적 자동 재편성(일/주 단위)·알람"
+          ]
+        },
+        {
+          "id": "planning-load-analysis",
+          "name": "부하·병목 분석",
+          "path": "/planning/load-analysis",
+          "functions": ["공정·설비별 부하", "병목 구간 시각화"]
+        },
+        {
+          "id": "planning-simulation",
+          "name": "생산계획 시뮬레이션",
+          "path": "/planning/simulation",
+          "functions": [
+            "기존 계획·실적 데이터 기반 What-If 시나리오 구성",
+            "시뮬레이션 실행(가상 일정·부하·자재 소요)",
+            "시나리오별 비교(납기 준수율·가동률·재고·병목 구간)",
+            "수요/공정/설비 변경 가정 시뮬레이션",
+            "시뮬레이션 결과 차트·간트·리포트·저장",
+            "선택 시나리오를 실제 계획으로 반영"
+          ]
+        },
+        {
+          "id": "planning-gantt",
+          "name": "간트 차트",
+          "path": "/planning/gantt",
+          "functions": ["일정/부하 시각화"]
+        },
+        {
+          "id": "planning-mrp",
+          "name": "소요계획",
+          "path": "/planning/mrp",
+          "functions": ["SO·계획 기준 소요량 산출", "발주 제안", "재고 연동"]
+        },
+        {
+          "id": "planning-calendar",
+          "name": "캘린더 관리",
+          "path": "/planning/calendar",
+          "functions": ["근무·휴무·가동일 캘린더 관리"]
+        }
+      ]
+    },
+    {
+      "id": "traceability",
+      "name": "추적이력",
+      "path": "/traceability",
+      "icon": "search",
+      "functions": [
+        "ERP 영업 오더(SO)별 Lot·이력 추적",
+        "Lot/시리얼 기반 이력 추적",
+        "원료→완제품 양방향 추적",
+        "이력 리포트·엑셀 출력"
+      ],
+      "children": [
+        {
+          "id": "traceability-lot",
+          "name": "Lot추적",
+          "path": "/traceability/lot",
+          "functions": ["Lot 조회", "상위/하위 Lot", "공정 이력", "자재 이력"]
+        },
+        {
+          "id": "traceability-report",
+          "name": "이력리포트",
+          "path": "/traceability/report",
+          "functions": ["추적 리포트", "출력 양식", "엑셀 다운로드"]
+        },
+        {
+          "id": "traceability-recall",
+          "name": "리콜 시뮬레이션",
+          "path": "/traceability/recall",
+          "functions": ["Lot·품목 단위 영향 범위 분석"]
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "name": "수출/물류",
+      "path": "/export",
+      "icon": "local_shipping",
+      "functions": [
+        "ERP 영업 오더(SO) 기준 출하·배차·서류·물류 연계",
+        "출하 지시·실적",
+        "배차 계획·실적·이력",
+        "선적·컨테이너 정보",
+        "수출 서류(Invoice, Packing List 등) 생성·관리",
+        "통관·선적 이력"
+      ],
+      "children": [
+        {
+          "id": "export-shipment",
+          "name": "출하관리",
+          "path": "/export/shipment",
+          "functions": ["ERP SO 기준 출하 지시·실적", "출하 지시", "출하 실적", "포장 정보", "Lot 연결", "출하 실적 ERP 전송"]
+        },
+        {
+          "id": "export-dispatch",
+          "name": "배차관리",
+          "path": "/export/dispatch",
+          "functions": [
+            "차량/운송수단 마스터 등록·조회",
+            "배차 계획 수립(일자·출발지·도착지·화물)",
+            "출하 지시·선적과 배차 연동",
+            "화물-차량 매칭·적재 정보",
+            "배차 일정/캘린더 뷰",
+            "배차 확정·변경·취소",
+            "배차 실적(출발/도착 일시·거리·비용)",
+            "운송사/외주 차량·기사 정보",
+            "배차 이력 조회·리포트·엑셀 출력"
+          ],
+          "children": [
+            {
+              "id": "export-dispatch-master",
+              "name": "차량/운송수단 마스터",
+              "path": "/export/dispatch/master",
+              "functions": [
+                "차량 등록·수정·조회(차량번호·차종·톤수·용적)",
+                "운송사(외주) 등록·연락처·계약 정보",
+                "기사 정보·연락처·배정 이력",
+                "차량 상태(가용·운행중·정비)·사용여부"
+              ]
+            },
+            {
+              "id": "export-dispatch-plan",
+              "name": "배차 계획",
+              "path": "/export/dispatch/plan",
+              "functions": [
+                "배차 계획 등록·수정·삭제·조회",
+                "출하 지시/선적 건과 배차 연결",
+                "출발지·도착지·경유지 지정(주소·창고·터미널)",
+                "희망 일시·도착 요청일·우선순위",
+                "화물 정보(품목·수량·중량·용적)·적재 조건",
+            "배차 일정 캘린더·간트 차트 뷰",
+            "차량 가용 일정과 매칭·자동/수동 배정",
+            "ERP SO·출하 건과 배차 연결"
+          ]
+        },
+        {
+          "id": "export-dispatch-execution",
+              "name": "배차 실행·실적",
+              "path": "/export/dispatch/execution",
+              "functions": [
+                "배차 확정·출고 지시 출력",
+                "실제 출발/도착 일시·장소 등록",
+                "경유지 도착/출발 이력",
+                "거리·비용·연료 등 실적 입력",
+                "지연·이상 건 알람·사유 등록",
+                "배차 완료·종료 처리"
+              ]
+            },
+            {
+              "id": "export-dispatch-history",
+              "name": "배차 이력·리포트",
+              "path": "/export/dispatch/history",
+              "functions": [
+                "배차 이력 조회(기간·차량·운송사·화물)",
+                "배차 실적 집계(건수·톤수·거리·비용)",
+                "리포트·엑셀 출력",
+                "선적·통관 이력과 연계 조회"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "export-document",
+          "name": "수출서류",
+          "path": "/export/document",
+          "functions": ["ERP SO 기준 Invoice/Packing List/B/L", "Invoice", "Packing List", "B/L", "서류 출력/다운로드", "서류 정보 ERP 전송"]
+        },
+        {
+          "id": "export-logistics",
+          "name": "물류이력",
+          "path": "/export/logistics",
+          "functions": ["SO별 선적 이력", "통관 이력", "배송 추적", "물류 실적 ERP 반영"]
+        },
+        {
+          "id": "export-container",
+          "name": "컨테이너관리",
+          "path": "/export/container",
+          "functions": ["컨테이너 마스터 등록/조회", "출하건과 컨테이너 번호 연결"]
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "name": "리포트/분석",
+      "path": "/report",
+      "icon": "analytics",
+      "functions": [
+        "영업 오더(SO)별 실적·출하·물류 리포트",
+        "KPI·생산·품질·설비 리포트",
+        "사용자 정의 리포트",
+        "엑셀/PDF 출력",
+        "대시보드 위젯 설정"
+      ],
+      "children": [
+        {
+          "id": "report-kpi",
+          "name": "KPI리포트",
+          "path": "/report/kpi",
+          "functions": ["생산 KPI", "품질 KPI", "설비 KPI", "일/주/월 집계"]
+        },
+        {
+          "id": "report-kpi-target",
+          "name": "KPI 목표 관리",
+          "path": "/report/kpi-target",
+          "functions": ["목표·실적 대비 분석", "트렌드"]
+        },
+        {
+          "id": "report-custom",
+          "name": "사용자리포트",
+          "path": "/report/custom",
+          "functions": ["리포트 설계", "필터/기간", "스케줄 출력", "공유"]
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "name": "시스템관리(공통기능)",
+      "path": "/system",
+      "icon": "admin_panel_settings",
+      "functions": [
+        "사용자 관리(등록·계정·부서·잠금)",
+        "권한관리(역할·메뉴·화면·데이터 권한)",
+        "사용자 트랜잭션 로그 관리",
+        "MES 기준정보 통합 관리",
+        "석유화학(MDP) 기준 코드 표준화",
+        "파일 데이터 일괄 업로드·적용"
+      ],
+      "children": [
+        {
+          "id": "system-user",
+          "name": "사용자관리",
+          "path": "/system/user",
+          "functions": [
+            "사용자 등록·수정·삭제·조회",
+            "사용자 ID·이름·부서·직책·이메일·연락처",
+            "비밀번호 정책(길이·복잡도·만료주기·재사용)",
+            "비밀번호 초기화·임시 비밀번호 발급",
+            "역할(Role) 할당·다중 역할 지원",
+            "계정 활성/비활성(잠금)·잠금 해제",
+            "동시 로그인 세션 제한",
+            "최종 로그인 일시·비밀번호 변경일 조회"
+          ]
+        },
+        {
+          "id": "system-auth",
+          "name": "권한관리",
+          "path": "/system/auth",
+          "functions": [
+            "역할(Role) 등록·수정·삭제·조회",
+            "역할별 메뉴 접근 권한(메뉴 트리 체크)",
+            "화면별 버튼/기능 권한(조회·등록·수정·삭제·승인·출력)",
+            "데이터 권한 범위(창고·공정·사업장·부서)",
+            "사용자별 역할 할당·역할 우선순위",
+            "권한 변경 이력·감사"
+          ]
+        },
+        {
+          "id": "system-user-role",
+          "name": "사용자 권한 부여",
+          "path": "/system/user-role",
+          "functions": [
+            "사용자별 역할(권한) 조회",
+            "사용자 선택 후 역할 편집·저장"
+          ]
+        },
+        {
+          "id": "system-txn-log",
+          "name": "사용자 트랜잭션 로그",
+          "path": "/system/txn-log",
+          "functions": [
+            "로그인/로그아웃 로그(일시·IP·성공/실패·사유)",
+            "화면 접근 로그(메뉴·URL·접근 일시·체류시간)",
+            "트랜잭션 로그(테이블·작업유형 CUD·키값·변경 전/후·작업자·일시)",
+            "로그 조회(기간·사용자·메뉴·작업유형·키워드)",
+            "로그 엑셀/파일 출력·보관 주기 설정",
+            "비정상 접근·실패 로그인 알람"
+          ]
+        },
+        {
+          "id": "system-audit-log",
+          "name": "감사추적",
+          "path": "/system/audit-log",
+          "functions": ["CUD 전후값·작업자·일시 조회"]
+        },
+        {
+          "id": "system-master-code-standard",
+          "name": "코드 표준화",
+          "path": "/system/master/code-standard",
+          "functions": [
+            "석유화학(MDP) 산업 기준 코드 체계 정의·관리",
+            "코드 그룹 표준(품목유형·공정·설비유형·품질항목·단위·포장·위험등급 등)",
+            "표준 코드 파일(영문) 내보내기/가져오기",
+            "표준과 현행 코드 매핑·검증"
+          ]
+        },
+        {
+          "id": "system-master",
+          "name": "MES 기준정보관리",
+          "path": "/system/master",
+          "functions": [
+            "MES 공통 기준정보 통합 조회·관리",
+            "품목·공정·설비·창고·코드·거래처·품질기준 등"
+          ],
+          "children": [
+            {
+              "id": "system-master-code",
+              "name": "공통코드",
+              "path": "/system/master/code",
+              "functions": [
+                "코드 그룹(대분류) 등록·조회",
+                "코드 상세(코드·명칭·정렬·사용여부)·다국어",
+                "불량코드·공정코드·입출고구분·단위·창고유형 등"
+              ]
+            },
+            {
+              "id": "system-master-item",
+              "name": "품목마스터",
+              "path": "/system/master/item",
+              "functions": [
+                "품목 등록·수정·삭제·조회(원자재·반제품·완제품)",
+                "품목코드·명칭·규격·단위·품목유형·LOT관리여부",
+                "안전재고·리드타임·유효기간",
+                "품목별 바코드·품목 그룹"
+              ]
+            },
+            {
+              "id": "system-master-work-center",
+              "name": "작업장마스터",
+              "path": "/system/master/work-center",
+              "functions": [
+                "작업장 등록·조회",
+                "가용시간·사이트·정렬"
+              ]
+            },
+            {
+              "id": "system-master-process",
+              "name": "공정마스터",
+              "path": "/system/master/process",
+              "functions": [
+                "공정 등록·순서·작업장 연결·표준시간",
+                "공정유형(SERIAL/PARALLEL)·다음공정",
+                "공정별 검사포인트·Setup/Run 시간"
+              ]
+            },
+            {
+              "id": "system-master-equipment",
+              "name": "설비마스터",
+              "path": "/system/master/equipment",
+              "functions": [
+                "설비 등록·수정·조회(코드·명칭·공정 연결)",
+                "설비 그룹·설비 유형·위치",
+                "점검 주기·보전 담당"
+              ]
+            },
+            {
+              "id": "system-master-warehouse",
+              "name": "창고/로케이션마스터",
+              "path": "/system/master/warehouse",
+              "functions": [
+                "창고 등록(자동/수동)·구역·로케이션 구조",
+                "로케이션 코드·명칭·용량·사용여부",
+                "창고별 품목 입고 가능 여부"
+              ]
+            },
+            {
+              "id": "system-master-partner",
+              "name": "거래처마스터",
+              "path": "/system/master/partner",
+              "functions": [
+                "거래처 등록·조회(공급처·고객·수출처)",
+                "거래처 코드·명칭·사업자번호·주소·연락처",
+                "거래처 유형·결제조건·선적정보"
+              ]
+            },
+            {
+              "id": "system-master-quality",
+              "name": "품질기준마스터",
+              "path": "/system/master/quality",
+              "functions": [
+                "검사항목 마스터(항목코드·명칭·규격·단위·상하한)",
+                "검사 유형·샘플링 기준",
+                "품목별/공정별 검사기준 연결",
+                "불량 유형·원인 코드"
+              ]
+            },
+            {
+              "id": "system-master-etc",
+              "name": "기타 기준정보",
+              "path": "/system/master/etc",
+              "functions": [
+                "사업장·공장·라인 마스터",
+                "단위·통화·단위환산",
+                "담당자·부서·조직",
+                "기준정보 변경 이력 조회"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "system-integration",
+          "name": "연동설정",
+          "path": "/system/integration",
+          "functions": ["인터페이스/ERP·설비 연동 설정", "자동수집 설정", "바코드·스캔 연동 설정"],
+          "children": [
+            {
+              "id": "system-integration-interface",
+              "name": "인터페이스 설정",
+              "path": "/system/integration/interface",
+              "functions": ["ERP 연동 설정", "설비/PLC 연동", "연동 매핑·테스트"]
+            },
+            {
+              "id": "system-integration-autocollect",
+              "name": "자동수집 설정",
+              "path": "/system/integration/autocollect",
+              "functions": ["설비 데이터 수집", "수집 주기·항목 설정", "OPC/프로토콜 설정"]
+            },
+            {
+              "id": "system-integration-scan",
+              "name": "스캔연동 설정",
+              "path": "/system/integration/scan",
+              "functions": ["바코드/RF 단말 설정", "스캔 포맷·매핑", "입출고/실적 연동"]
+            }
+          ]
+        },
+        {
+          "id": "system-data-upload",
+          "name": "파일 데이터 일괄 업로드",
+          "path": "/system/data-upload",
+          "functions": [
+            "기준정보·트랜잭션 파일(CSV/Excel) 한 번에 업로드",
+            "영문 파일명·컬럼 매핑(템플릿 다운로드)",
+            "업로드 전 검증(형식·필수값·코드 유효성)",
+            "일괄 적용(Insert/Update)·에러 건 상세·롤백 옵션",
+            "적용 이력 조회·재적용"
+          ]
+        },
+        {
+          "id": "system-test-data",
+          "name": "테스트 데이터 삭제",
+          "path": "/system/test-data",
+          "functions": [
+            "E2E 테스트용 데이터 불러오기",
+            "테스트 완료 후 테스트 데이터만 삭제(TEST- 접두사)"
+          ]
+        }
+      ]
+    }
+  ]
+}

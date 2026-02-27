@@ -1,0 +1,26 @@
+process_cd,process_name_en,work_center_cd,sequence,process_type,next_process_cd,inspection_point_yn,std_hrs_per_MT,setup_hrs,capacity_hrs_per_day,use_yn
+P-DIST,P-Distillation,WC-1,10,SERIAL,P-BLEND,N,0.5,1,24,Y
+P-BLEND,P-Blending,WC-2,20,SERIAL,P-STORAGE,Y,0.3,0.5,16,Y
+P-STORAGE,P-Storage,WC-3,30,SERIAL,P-LOAD,Y,0.1,0,24,Y
+P-LOAD,P-Loading,WC-4,40,SERIAL,,Y,0.2,0.5,12,Y
+P-UNLOAD,P-Unloading,WC-5,50,SERIAL,P-STORAGE,N,0.15,0.5,12,Y
+P-REACT,P-Reaction,WC-1,15,SERIAL,P-SEP,Y,0.8,2,24,Y
+P-SEP,P-Separation,WC-1,25,SERIAL,P-DRY,N,0.4,1,24,Y
+P-DRY,P-Drying,WC-2,35,SERIAL,P-COOL,Y,0.35,0.5,16,Y
+P-COOL,P-Cooling,WC-3,45,SERIAL,P-PACK,N,0.2,0,24,Y
+P-PACK,P-Packaging,WC-6,55,SERIAL,P-QC,Y,0.1,0.5,16,Y
+P-QC,P-QC Inspection,WC-7,60,SERIAL,P-SHIP,Y,0.05,0,8,Y
+P-MAINT,P-Maintenance,WC-8,65,SERIAL,,N,0,1,8,Y
+P-RECEIVE,P-Receiving,WC-5,5,SERIAL,P-UNLOAD,N,0.12,0.5,12,Y
+P-SHIP,P-Shipping,WC-4,70,SERIAL,,Y,0.18,0.5,12,Y
+P-TRANSFER,P-Transfer,WC-3,75,SERIAL,P-STORAGE,N,0.08,0,24,Y
+P-RECYCLE,P-Recycle,WC-1,80,SERIAL,P-BLEND,N,0.5,1,24,Y
+P-CLEAN,P-Cleaning,WC-8,85,SERIAL,,N,0.25,0.5,8,Y
+P-LABEL,P-Labeling,WC-6,90,SERIAL,P-PACK,N,0.05,0.2,16,Y
+P-STAGE,P-Staging,WC-5,95,SERIAL,P-LOAD,N,0.05,0,12,Y
+P-DISPATCH,P-Dispatch,WC-4,100,SERIAL,,N,0.1,0.3,12,Y
+P-SAMPLE,P-Sampling,WC-17,62,SERIAL,P-QC,Y,0.02,0,8,Y
+P-DOSE,P-Additive Dosing,WC-16,18,SERIAL,P-BLEND,Y,0.1,0.3,16,Y
+P-BLEND2,Backup Blending,WC-21,22,PARALLEL,P-STORAGE,N,0.35,0.5,16,Y
+P-INSP-IN,Incoming Inspection,WC-7,2,SERIAL,P-RECEIVE,Y,0.01,0,8,Y
+P-OUT-FINAL,Final Release,WC-7,98,SERIAL,,Y,0.01,0,8,Y

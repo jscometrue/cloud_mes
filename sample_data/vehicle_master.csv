@@ -1,0 +1,21 @@
+vehicle_cd,vehicle_no,vehicle_type,tonnage,volume_m3,carrier_name,use_yn
+V-01,Truck 12-3456,트럭,5,20,Korean Logistics,Y
+V-02,Truck 34-7890,트럭,10,40,Korean Logistics,Y
+V-03,Truck 56-1234,트럭,5,20,Korean Logistics,Y
+V-04,Truck 78-5678,트럭,15,60,Global Carrier,Y
+V-05,Truck 90-9012,트럭,10,40,Korean Logistics,Y
+V-06,Truck 11-2345,트럭,5,20,Global Carrier,Y
+V-07,Truck 22-6789,트럭,20,80,Korean Logistics,Y
+V-08,Truck 33-0123,트럭,5,20,Export Transport,Y
+V-09,Truck 44-4567,트럭,10,40,Korean Logistics,Y
+V-10,Truck 55-8901,트럭,15,60,Global Carrier,Y
+V-11,Truck 66-2345,트럭,5,20,Korean Logistics,Y
+V-12,Truck 77-6789,트럭,10,40,Export Transport,Y
+V-13,Truck 88-0123,트럭,5,20,Korean Logistics,Y
+V-14,Truck 99-4567,트럭,20,80,Global Carrier,Y
+V-15,Truck 00-8901,트럭,10,40,Korean Logistics,Y
+V-16,Truck 21-2345,트럭,5,20,Export Transport,Y
+V-17,Truck 32-6789,트럭,15,60,Korean Logistics,Y
+V-18,Truck 43-0123,트럭,5,20,Global Carrier,Y
+V-19,Truck 54-4567,트럭,10,40,Korean Logistics,Y
+V-20,Truck 65-8901,트럭,5,20,Export Transport,Y

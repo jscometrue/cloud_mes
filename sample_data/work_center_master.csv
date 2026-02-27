@@ -1,0 +1,23 @@
+work_center_cd,work_center_name_en,site_cd,capacity_hrs_per_day,sort_order,use_yn
+WC-1,Distillation Area,SITE-1,24,10,Y
+WC-2,Blending Area,SITE-1,16,20,Y
+WC-3,Storage Area,SITE-1,24,30,Y
+WC-4,Loading Dock,SITE-1,12,40,Y
+WC-5,Receiving/Unload,SITE-1,12,50,Y
+WC-6,Packaging Line,SITE-1,16,60,Y
+WC-7,QC Lab,SITE-1,8,70,Y
+WC-8,Maintenance Shop,SITE-1,8,80,Y
+WC-9,Reaction Area,SITE-1,24,15,Y
+WC-10,Separation Area,SITE-1,24,25,Y
+WC-11,Drying Unit,SITE-1,16,35,Y
+WC-12,Cooling Unit,SITE-1,24,45,Y
+WC-13,Staging Yard,SITE-1,12,55,Y
+WC-14,Dispatch Bay,SITE-1,12,65,Y
+WC-15,Tank Farm Control,SITE-1,24,75,Y
+WC-16,Additive Dosing,SITE-1,16,85,Y
+WC-17,Sampling Station,SITE-1,8,95,Y
+WC-18,Utility Area,SITE-1,24,105,Y
+WC-19,Waste Treatment,SITE-1,8,115,Y
+WC-20,Lab Prep Room,SITE-1,8,125,Y
+WC-21,Backup Blending,SITE-2,16,22,Y
+WC-22,Export Loading,SITE-1,12,42,Y
